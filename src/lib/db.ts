@@ -1,14 +1,19 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import type { Book } from "@/types";
+import type { BookIndex, ChatMessage, StoredChat } from "@/types/ai";
 
 const DB_NAME = "haunted-library-db";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 interface LibraryDB extends DBSchema {
   /** Lightweight metadata, safe to load all at once. */
   books: { key: string; value: Book };
   /** PDF binaries, keyed by book id and loaded one at a time. */
   files: { key: string; value: Blob };
+  /** Passage embeddings for AI question answering, one record per book. */
+  indexes: { key: string; value: BookIndex };
+  /** The Librarian conversation, one record per book. */
+  chats: { key: string; value: StoredChat };
 }
 
 let dbPromise: Promise<IDBPDatabase<LibraryDB>> | null = null;
@@ -16,9 +21,15 @@ let dbPromise: Promise<IDBPDatabase<LibraryDB>> | null = null;
 function getDB(): Promise<IDBPDatabase<LibraryDB>> {
   if (!dbPromise) {
     dbPromise = openDB<LibraryDB>(DB_NAME, DB_VERSION, {
-      upgrade(db) {
-        db.createObjectStore("books", { keyPath: "id" });
-        db.createObjectStore("files");
+      upgrade(db, oldVersion) {
+        if (oldVersion < 1) {
+          db.createObjectStore("books", { keyPath: "id" });
+          db.createObjectStore("files");
+        }
+        if (oldVersion < 2) {
+          db.createObjectStore("indexes", { keyPath: "bookId" });
+          db.createObjectStore("chats", { keyPath: "bookId" });
+        }
       },
     });
     dbPromise.catch(() => {
@@ -68,10 +79,12 @@ export async function updateBook(
 
 export async function deleteBook(id: string): Promise<void> {
   const db = await getDB();
-  const tx = db.transaction(["books", "files"], "readwrite");
+  const tx = db.transaction(["books", "files", "indexes", "chats"], "readwrite");
   await Promise.all([
     tx.objectStore("books").delete(id),
     tx.objectStore("files").delete(id),
+    tx.objectStore("indexes").delete(id),
+    tx.objectStore("chats").delete(id),
     tx.done,
   ]);
 }
@@ -80,4 +93,31 @@ export async function deleteBook(id: string): Promise<void> {
 export async function getBookFile(id: string): Promise<Blob | undefined> {
   const db = await getDB();
   return db.get("files", id);
+}
+
+
+export async function getBookIndex(bookId: string): Promise<BookIndex | undefined> {
+  const db = await getDB();
+  return db.get("indexes", bookId);
+}
+
+export async function saveBookIndex(index: BookIndex): Promise<void> {
+  const db = await getDB();
+  await db.put("indexes", index);
+}
+
+const MAX_STORED_MESSAGES = 100;
+
+export async function getChat(bookId: string): Promise<ChatMessage[]> {
+  const db = await getDB();
+  return (await db.get("chats", bookId))?.messages ?? [];
+}
+
+export async function saveChat(bookId: string, messages: ChatMessage[]): Promise<void> {
+  const db = await getDB();
+  if (messages.length === 0) {
+    await db.delete("chats", bookId);
+    return;
+  }
+  await db.put("chats", { bookId, messages: messages.slice(-MAX_STORED_MESSAGES) });
 }

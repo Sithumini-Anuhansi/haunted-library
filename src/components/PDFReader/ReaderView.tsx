@@ -4,6 +4,7 @@ import type { PDFDocumentProxy } from "pdfjs-dist";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import LibrarianPanel from "@/components/AIChat/LibrarianPanel";
 import FloatingParticles from "@/components/ui/FloatingParticles";
 import VoiceReader from "@/components/VoicePlayer/VoiceReader";
 import { usePdfSearch } from "@/hooks/usePdfSearch";
@@ -47,6 +48,7 @@ export default function ReaderView() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [voiceOpen, setVoiceOpen] = useState(false);
+  const [librarianOpen, setLibrarianOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [fullscreenSupported] = useState(
@@ -220,6 +222,7 @@ export default function ReaderView() {
           bookmarks={bookmarks}
           searchOpen={searchOpen}
           voiceOpen={voiceOpen}
+          librarianOpen={librarianOpen}
           isFullscreen={isFullscreen}
           fullscreenSupported={fullscreenSupported}
           stickyTop={isFullscreen ? "0px" : NAVBAR_OFFSET}
@@ -230,6 +233,7 @@ export default function ReaderView() {
           onToggleBookmark={toggleBookmark}
           onToggleSearch={() => setSearchOpen((v) => !v)}
           onToggleVoice={() => setVoiceOpen((v) => !v)}
+          onToggleLibrarian={() => setLibrarianOpen((v) => !v)}
           onToggleFullscreen={toggleFullscreen}
           onDownload={download}
         />
@@ -258,6 +262,16 @@ export default function ReaderView() {
             results={search.results}
             scanned={search.scanned}
             total={search.total}
+          />
+        )}
+
+        {librarianOpen && (
+          <LibrarianPanel
+            key={bookId}
+            doc={doc}
+            bookId={bookId}
+            onGoToPage={goTo}
+            onClose={() => setLibrarianOpen(false)}
           />
         )}
 

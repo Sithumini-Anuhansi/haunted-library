@@ -1,0 +1,22 @@
+/** Limits shared by the browser and the API routes, so both sides agree. */
+export const MAX_QUESTION_CHARS = 1000;
+export const MAX_HISTORY_TURNS = 6;
+export const MAX_HISTORY_CHARS = 2000;
+
+/** Passages sent to the model with each question. The whole book is never sent. */
+export const RETRIEVED_PASSAGES = 6;
+export const MAX_PASSAGES_PER_REQUEST = 8;
+export const MAX_PASSAGE_CHARS = 2000;
+
+export const CHUNK_TARGET_CHARS = 1000;
+export const CHUNK_OVERLAP_CHARS = 200;
+
+export const EMBED_BATCH_SIZE = 48;
+export const MAX_EMBED_TEXTS = 64;
+export const MAX_PAGE_NUMBER = 100_000;
+
+export const MAX_ASK_BODY_BYTES = 64 * 1024;
+export const MAX_EMBED_BODY_BYTES = 256 * 1024;
+
+export const ASK_REQUESTS_PER_MINUTE = 20;
+export const EMBED_REQUESTS_PER_MINUTE = 120;
