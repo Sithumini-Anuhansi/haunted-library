@@ -1,3 +1,5 @@
+import type { PDFDocumentProxy } from "pdfjs-dist";
+
 export const MAX_PDF_SIZE_BYTES = 50 * 1024 * 1024;
 export const MAX_TITLE_LENGTH = 120;
 
@@ -123,4 +125,28 @@ export async function analysePdf(
   } finally {
     void loadingTask.destroy();
   }
+}
+
+
+const textCache = new WeakMap<PDFDocumentProxy, Map<number, string>>();
+
+/** Plain text of one page, cached per document so repeated searches stay fast. */
+export async function getPageText(doc: PDFDocumentProxy, pageNumber: number): Promise<string> {
+  let pages = textCache.get(doc);
+  if (!pages) {
+    pages = new Map();
+    textCache.set(doc, pages);
+  }
+  const cached = pages.get(pageNumber);
+  if (cached !== undefined) return cached;
+
+  const page = await doc.getPage(pageNumber);
+  const content = await page.getTextContent();
+  const text = content.items
+    .map((item) => ("str" in item ? item.str : ""))
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+  pages.set(pageNumber, text);
+  return text;
 }

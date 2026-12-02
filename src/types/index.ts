@@ -22,4 +22,8 @@ export interface Book {
   lastOpenedAt?: number;
   favorite: boolean;
   coverDataUrl?: string;
+  /** 1-indexed page the reader was last on. */
+  lastReadPage?: number;
+  /** 1-indexed bookmarked pages, ascending. */
+  bookmarks?: number[];
 }

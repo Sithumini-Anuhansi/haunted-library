@@ -1,0 +1,79 @@
+"use client";
+
+import IconButton, { iconProps } from "@/components/ui/IconButton";
+import BookmarkControls from "./BookmarkControls";
+import PageNavigation from "./PageNavigation";
+import ZoomControls from "./ZoomControls";
+
+interface PDFToolbarProps {
+  page: number;
+  pageCount: number;
+  zoom: number;
+  bookmarks: number[];
+  searchOpen: boolean;
+  isFullscreen: boolean;
+  fullscreenSupported: boolean;
+  /** Pins the toolbar below the site navigation bar. */
+  stickyTop: string;
+  onPageChange: (page: number) => void;
+  onZoomIn: () => void;
+  onZoomOut: () => void;
+  onZoomReset: () => void;
+  onToggleBookmark: () => void;
+  onToggleSearch: () => void;
+  onToggleFullscreen: () => void;
+  onDownload: () => void;
+}
+
+export default function PDFToolbar(props: PDFToolbarProps) {
+  return (
+    <div
+      role="toolbar"
+      aria-label="Reader controls"
+      style={{ top: props.stickyTop }}
+      className="sticky z-20 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 rounded-lg border border-hl-gold/30 bg-hl-purple-dark/90 p-3 backdrop-blur-md"
+    >
+      <PageNavigation page={props.page} pageCount={props.pageCount} onChange={props.onPageChange} />
+      <ZoomControls
+        zoom={props.zoom}
+        onZoomIn={props.onZoomIn}
+        onZoomOut={props.onZoomOut}
+        onReset={props.onZoomReset}
+      />
+      <BookmarkControls
+        page={props.page}
+        bookmarks={props.bookmarks}
+        onToggle={props.onToggleBookmark}
+        onJump={props.onPageChange}
+      />
+      <div className="flex items-center gap-1.5" role="group" aria-label="Tools">
+        <IconButton label="Search in book" active={props.searchOpen} onClick={props.onToggleSearch}>
+          <svg {...iconProps}>
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+        </IconButton>
+        {props.fullscreenSupported && (
+          <IconButton
+            label={props.isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+            active={props.isFullscreen}
+            onClick={props.onToggleFullscreen}
+          >
+            <svg {...iconProps}>
+              {props.isFullscreen ? (
+                <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+              ) : (
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              )}
+            </svg>
+          </IconButton>
+        )}
+        <IconButton label="Download original PDF" onClick={props.onDownload}>
+          <svg {...iconProps}>
+            <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+          </svg>
+        </IconButton>
+      </div>
+    </div>
+  );
+}

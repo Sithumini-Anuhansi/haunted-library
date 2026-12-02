@@ -8,6 +8,7 @@
   --hl-gold-glow: #f0c060;
   --hl-text: #e8dcc8;
   --hl-text-muted: #9a8a7a;
+  --hl-parchment: #e8d9b5;
 
   --background: var(--hl-black);
   --foreground: var(--hl-text);
@@ -23,6 +24,7 @@
   --color-hl-gold-glow: var(--hl-gold-glow);
   --color-hl-text: var(--hl-text);
   --color-hl-text-muted: var(--hl-text-muted);
+  --color-hl-parchment: var(--hl-parchment);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
