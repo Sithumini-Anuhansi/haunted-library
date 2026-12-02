@@ -51,7 +51,7 @@ export default function AudioControls({
         title={main.label}
         onClick={main.onClick}
         disabled={disabled || loading}
-        className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-hl-gold bg-hl-purple text-hl-gold-glow shadow-[0_0_18px_rgba(201,168,76,0.5)] transition-all hover:scale-105 hover:shadow-[0_0_26px_rgba(240,192,96,0.8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hl-gold-glow disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
+        className={`relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-hl-gold bg-gradient-to-b from-hl-purple to-hl-purple-dark text-hl-gold-glow shadow-[0_0_18px_rgba(198,161,91,0.5)] transition-all hover:scale-105 hover:shadow-[0_0_26px_rgba(227,199,138,0.8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hl-gold-glow disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 ${speaking ? "[animation:glow-pulse_2s_ease-in-out_infinite]" : ""}`}
       >
         <svg {...iconProps} width={22} height={22} fill="currentColor" stroke="none">
           {speaking ? (

@@ -29,6 +29,8 @@ export interface ChatMessage {
   role: "user" | "librarian";
   content: string;
   createdAt: number;
+  /** Answer messages only: how long the Scholar Witch was asked to be. */
+  detail?: ExplanationDetail;
   /** Librarian messages only. False means the book did not contain the answer. */
   found?: boolean;
   /** PDF pages the answer relied on. Always taken from retrieved passages. */
@@ -54,9 +56,17 @@ export interface HistoryTurn {
  */
 export type AskScope = "matches" | "complete" | "sample";
 
+/** Which enchanted character answers. Both use the same retrieval and grounding checks. */
+export type ChatCharacter = "librarian" | "witch";
+
+/** How long the Scholar Witch's explanation should be. */
+export type ExplanationDetail = "short" | "standard" | "detailed";
+
 export interface AskRequest {
   question: string;
   scope?: AskScope;
+  character?: ChatCharacter;
+  detail?: ExplanationDetail;
   history: HistoryTurn[];
   sources: { page: number; text: string }[];
 }

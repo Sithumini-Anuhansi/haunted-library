@@ -2,10 +2,12 @@
 
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import LibrarianPanel from "@/components/AIChat/LibrarianPanel";
+import CharactersPanel from "@/components/Characters/CharactersPanel";
+import { isCharacterId, type CharacterId } from "@/components/Characters/characters";
 import FloatingParticles from "@/components/ui/FloatingParticles";
+import { useToast } from "@/components/ui/Toast";
 import QuizPanel from "@/components/Quiz/QuizPanel";
 import SummaryPanel from "@/components/Summary/SummaryPanel";
 import VoiceReader from "@/components/VoicePlayer/VoiceReader";
@@ -38,6 +40,7 @@ function BackLink() {
 
 export default function ReaderView() {
   const { bookId } = useParams<{ bookId: string }>();
+  const notify = useToast();
   const rootRef = useRef<HTMLDivElement>(null);
 
   const [status, setStatus] = useState<Status>("loading");
@@ -50,7 +53,10 @@ export default function ReaderView() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [voiceOpen, setVoiceOpen] = useState(false);
-  const [librarianOpen, setLibrarianOpen] = useState(false);
+  // A link such as /reader/<id>?character=witch opens that character straight away.
+  const wanted = useSearchParams().get("character");
+  const [character, setCharacter] = useState<CharacterId | null>(isCharacterId(wanted) ? wanted : null);
+  const [charactersOpen, setCharactersOpen] = useState(character !== null);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -119,9 +125,12 @@ export default function ReaderView() {
     const next = bookmarks.includes(page)
       ? bookmarks.filter((p) => p !== page)
       : [...bookmarks, page].sort((a, b) => a - b);
+    const adding = next.length > bookmarks.length;
     setBookmarks(next);
-    updateBook(bookId, { bookmarks: next }).catch(() => setNotice("The bookmark could not be saved."));
-  }, [bookId, bookmarks, page]);
+    updateBook(bookId, { bookmarks: next })
+      .then(() => notify(adding ? `Page ${page} bookmarked.` : `Bookmark removed from page ${page}.`, adding ? "success" : "info"))
+      .catch(() => setNotice("The bookmark could not be saved."));
+  }, [bookId, bookmarks, page, notify]);
 
   const zoomIn = useCallback(() => setZoom((z) => Math.min(ZOOM_MAX, z + ZOOM_STEP)), []);
   const zoomOut = useCallback(() => setZoom((z) => Math.max(ZOOM_MIN, z - ZOOM_STEP)), []);
@@ -151,7 +160,8 @@ export default function ReaderView() {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
-  }, [file, book]);
+    notify(`Downloading "${link.download}".`, "info");
+  }, [file, book, notify]);
 
   // Keyboard shortcuts: arrows turn pages, +, - and 0 zoom.
   useEffect(() => {
@@ -202,7 +212,7 @@ export default function ReaderView() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(74,26,122,0.45),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(155,114,200,0.2),transparent_60%)]"
       />
       <FloatingParticles />
 
@@ -226,7 +236,7 @@ export default function ReaderView() {
           bookmarks={bookmarks}
           searchOpen={searchOpen}
           voiceOpen={voiceOpen}
-          librarianOpen={librarianOpen}
+          charactersOpen={charactersOpen}
           summaryOpen={summaryOpen}
           quizOpen={quizOpen}
           isFullscreen={isFullscreen}
@@ -239,7 +249,10 @@ export default function ReaderView() {
           onToggleBookmark={toggleBookmark}
           onToggleSearch={() => setSearchOpen((v) => !v)}
           onToggleVoice={() => setVoiceOpen((v) => !v)}
-          onToggleLibrarian={() => setLibrarianOpen((v) => !v)}
+          onToggleCharacters={() => {
+            setCharactersOpen((v) => !v);
+            setCharacter(null);
+          }}
           onToggleSummary={() => setSummaryOpen((v) => !v)}
           onToggleQuiz={() => setQuizOpen((v) => !v)}
           onToggleFullscreen={toggleFullscreen}
@@ -273,13 +286,19 @@ export default function ReaderView() {
           />
         )}
 
-        {librarianOpen && (
-          <LibrarianPanel
+        {charactersOpen && (
+          <CharactersPanel
             key={bookId}
             doc={doc}
             bookId={bookId}
+            bookTitle={book.title}
+            selected={character}
+            onSelect={setCharacter}
             onGoToPage={goTo}
-            onClose={() => setLibrarianOpen(false)}
+            onClose={() => {
+              setCharactersOpen(false);
+              setCharacter(null);
+            }}
           />
         )}
 

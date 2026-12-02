@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { memo, useState } from "react";
 import type { Book } from "@/types";
 import BookCover from "./BookCover";
 
@@ -17,7 +17,7 @@ const dateFormat = new Intl.DateTimeFormat("en", {
   day: "numeric",
 });
 
-export default function BookCard({
+function BookCard({
   book,
   onToggleFavorite,
   onDelete,
@@ -26,7 +26,7 @@ export default function BookCard({
   const [confirming, setConfirming] = useState(false);
 
   return (
-    <article className="group relative flex flex-col rounded-lg border border-hl-purple/60 bg-hl-purple-dark/70 transition-all duration-300 hover:-translate-y-1.5 hover:border-hl-gold/70 hover:shadow-[0_0_28px_rgba(201,168,76,0.3)] focus-within:border-hl-gold/70">
+    <article className="group relative flex flex-col rounded-lg border border-hl-purple/60 bg-gradient-to-b from-hl-purple-dark to-hl-black/90 shadow-[0_6px_18px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-2 hover:border-hl-gold/70 hover:shadow-[0_14px_34px_rgba(0,0,0,0.5),0_0_30px_rgba(198,161,91,0.3)] hover:[animation:idle-bob_3s_ease-in-out_0.3s_infinite] focus-within:border-hl-gold/70">
       <div className="relative">
         <BookCover book={book} />
         <button
@@ -38,7 +38,7 @@ export default function BookCard({
               ? `Remove ${book.title} from favorites`
               : `Add ${book.title} to favorites`
           }
-          className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border border-hl-gold/50 bg-hl-black/70 text-hl-gold-glow backdrop-blur-sm transition-all hover:scale-110 hover:shadow-[0_0_14px_rgba(240,192,96,0.6)] focus-visible:outline-2 focus-visible:outline-hl-gold-glow"
+          className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border border-hl-gold/50 bg-hl-black/70 text-hl-gold-glow backdrop-blur-sm transition-all hover:scale-110 hover:shadow-[0_0_14px_rgba(227,199,138,0.6)] focus-visible:outline-2 focus-visible:outline-hl-gold-glow"
         >
           <svg
             width="18"
@@ -125,3 +125,6 @@ export default function BookCard({
     </article>
   );
 }
+
+/** Memoised so typing in the search box does not re-render every card. */
+export default memo(BookCard);

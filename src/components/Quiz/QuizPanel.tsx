@@ -29,7 +29,7 @@ export default function QuizPanel({ doc, bookId, bookTitle, onGoToPage, onClose 
   return (
     <section
       aria-label="Trial of Knowledge"
-      className="flex flex-col gap-5 rounded-lg border border-hl-gold/40 bg-hl-purple-dark/90 p-4 shadow-[0_0_30px_rgba(74,26,122,0.5)] sm:p-5"
+      className="flex flex-col gap-5 rounded-lg border border-hl-gold/40 bg-hl-purple-dark/90 p-4 shadow-[0_0_30px_rgba(155,114,200,0.2)] sm:p-5"
     >
       <div className="flex items-start justify-between gap-4">
         <div>

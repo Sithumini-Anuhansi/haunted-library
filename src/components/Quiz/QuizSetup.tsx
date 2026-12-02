@@ -38,7 +38,7 @@ export default function QuizSetup({ settings, onChange, onBegin }: QuizSetupProp
         <button
           type="button"
           onClick={onBegin}
-          className="rounded-md border border-hl-gold bg-hl-purple px-5 py-2.5 font-medium tracking-wide text-hl-gold-glow shadow-[0_0_14px_rgba(201,168,76,0.4)] transition-colors hover:bg-hl-purple/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hl-gold-glow"
+          className="rounded-md border border-hl-gold bg-hl-purple px-5 py-2.5 font-medium tracking-wide text-hl-gold-glow shadow-[0_0_14px_rgba(198,161,91,0.4)] transition-colors hover:bg-hl-purple/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hl-gold-glow"
         >
           Begin the trial
         </button>

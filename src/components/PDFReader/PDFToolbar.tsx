@@ -12,7 +12,7 @@ interface PDFToolbarProps {
   bookmarks: number[];
   searchOpen: boolean;
   voiceOpen: boolean;
-  librarianOpen: boolean;
+  charactersOpen: boolean;
   summaryOpen: boolean;
   quizOpen: boolean;
   isFullscreen: boolean;
@@ -26,7 +26,7 @@ interface PDFToolbarProps {
   onToggleBookmark: () => void;
   onToggleSearch: () => void;
   onToggleVoice: () => void;
-  onToggleLibrarian: () => void;
+  onToggleCharacters: () => void;
   onToggleSummary: () => void;
   onToggleQuiz: () => void;
   onToggleFullscreen: () => void;
@@ -39,7 +39,7 @@ export default function PDFToolbar(props: PDFToolbarProps) {
       role="toolbar"
       aria-label="Reader controls"
       style={{ top: props.stickyTop }}
-      className="sticky z-20 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 rounded-lg border border-hl-gold/30 bg-hl-purple-dark/90 p-3 backdrop-blur-md"
+      className="sticky z-20 flex flex-wrap items-center justify-center gap-x-3 gap-y-2.5 rounded-xl border border-hl-gold/30 bg-gradient-to-b from-hl-purple-dark/95 to-hl-black/90 p-2.5 shadow-[0_8px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(227,199,138,0.18)] backdrop-blur-md sm:gap-x-4 sm:p-3 [&>[role=group]]:rounded-lg [&>[role=group]]:bg-hl-black/35 [&>[role=group]]:p-1 [&>[role=group]]:ring-1 [&>[role=group]]:ring-hl-purple/50"
     >
       <PageNavigation page={props.page} pageCount={props.pageCount} onChange={props.onPageChange} />
       <ZoomControls
@@ -61,10 +61,11 @@ export default function PDFToolbar(props: PDFToolbarProps) {
             <path d="M20 20l-3.5-3.5" />
           </svg>
         </IconButton>
-        <IconButton label="Ask the Librarian" active={props.librarianOpen} onClick={props.onToggleLibrarian}>
+        <IconButton label="Enchanted Characters" active={props.charactersOpen} onClick={props.onToggleCharacters}>
           <svg {...iconProps}>
-            <path d="M12 3c-4.4 0-7 3.2-7 7.5V21h14V10.5C19 6.2 16.4 3 12 3z" />
-            <path d="M9.5 11h.01M14.5 11h.01" strokeWidth={2.6} />
+            <path d="M9 4c-3.3 0-5 2.4-5 5.6V20h10V9.6C14 6.4 12.3 4 9 4z" />
+            <path d="M7.2 10.5h.01M10.8 10.5h.01" strokeWidth={2.6} />
+            <path d="M17 3l.9 2.1L20 6l-2.1.9L17 9l-.9-2.1L14 6l2.1-.9zM18.5 13l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" />
           </svg>
         </IconButton>
         <IconButton label="Spell of Summarization" active={props.summaryOpen} onClick={props.onToggleSummary}>

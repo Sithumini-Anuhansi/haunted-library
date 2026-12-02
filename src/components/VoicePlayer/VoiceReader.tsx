@@ -47,7 +47,7 @@ export default function VoiceReader({ doc, page, pageCount, onPageChange, onClos
   return (
     <section
       aria-label="Whispering Pages"
-      className="rounded-lg border border-hl-gold/40 bg-hl-purple-dark/90 p-4 shadow-[0_0_30px_rgba(74,26,122,0.5)] sm:p-5"
+      className="rounded-lg border border-hl-gold/40 bg-hl-purple-dark/90 p-4 shadow-[0_0_30px_rgba(155,114,200,0.2)] sm:p-5"
       onKeyDown={(e) => {
         if (e.key === "Escape") onClose();
       }}
@@ -89,7 +89,22 @@ export default function VoiceReader({ doc, page, pageCount, onPageChange, onClos
           </div>
 
           <p className="text-center text-sm text-hl-text" role="status" aria-live="polite" data-testid="voice-status">
-            <span className="text-hl-gold-glow">{STATUS_LABEL[status]}</span>
+            <span
+              aria-hidden="true"
+              data-testid="voice-status-dot"
+              className={`mr-2 inline-block h-2 w-2 rounded-full align-middle ${
+                status === "speaking"
+                  ? "bg-hl-gold-glow [animation:status-dot_1.6s_ease-out_infinite]"
+                  : status === "paused"
+                    ? "bg-hl-mystic"
+                    : status === "error" || status === "empty"
+                      ? "bg-red-400"
+                      : status === "loading"
+                        ? "animate-pulse bg-hl-gold"
+                        : "bg-hl-text-muted"
+              }`}
+            />
+            <span className="font-semibold text-hl-gold-glow">{STATUS_LABEL[status]}</span>
             <span className="text-hl-text-muted">
               {" "}
               &middot; Page {page} of {pageCount} &middot; Voice:{" "}
@@ -136,8 +151,10 @@ export default function VoiceReader({ doc, page, pageCount, onPageChange, onClos
                     key={i}
                     ref={current ? currentRef : undefined}
                     aria-current={current ? "true" : undefined}
-                    className={`rounded-sm px-0.5 transition-colors duration-200 ${
-                      current ? "bg-hl-gold/30 text-hl-gold-glow" : ""
+                    className={`rounded-sm px-0.5 transition-colors duration-300 ${
+                      current
+                        ? `text-hl-gold-glow underline decoration-hl-gold/70 decoration-2 underline-offset-4 ${status === "speaking" ? "[animation:reading-glow_1.8s_ease-in-out_infinite]" : "bg-hl-gold/25"}`
+                        : ""
                     }`}
                   >
                     {segment}{" "}

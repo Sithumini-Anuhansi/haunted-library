@@ -76,7 +76,7 @@ export default function FeatureSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(74,26,122,0.35),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(155,114,200,0.18),transparent_60%)]"
       />
       <div className="relative mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
@@ -92,12 +92,13 @@ export default function FeatureSection() {
         </div>
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((f) => (
+          {FEATURES.map((f, i) => (
             <li
               key={f.title}
-              className="group rounded-lg border border-hl-purple/60 bg-hl-purple-dark/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-hl-gold/70 hover:shadow-[0_0_28px_rgba(201,168,76,0.25)]"
+              style={{ animationDelay: `${0.15 * i}s` }}
+              className="group rounded-xl border border-hl-purple/60 bg-gradient-to-b from-hl-purple-dark to-hl-black/80 p-6 transition-all duration-300 [animation:fade-up_0.7s_ease-out_both] hover:-translate-y-1.5 hover:border-hl-gold/70 hover:shadow-[0_0_32px_rgba(198,161,91,0.25)]"
             >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-hl-gold/50 bg-hl-black/60 text-hl-gold-glow shadow-[0_0_16px_rgba(201,168,76,0.3)] transition-shadow group-hover:shadow-[0_0_24px_rgba(240,192,96,0.6)]">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-hl-gold/50 bg-hl-black/60 text-hl-gold-glow shadow-[0_0_16px_rgba(198,161,91,0.3)] transition-shadow group-hover:shadow-[0_0_24px_rgba(227,199,138,0.6)]">
                 {f.icon}
               </div>
               <h3 className="font-serif text-lg font-semibold text-hl-gold">

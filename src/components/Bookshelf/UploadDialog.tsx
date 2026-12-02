@@ -116,7 +116,7 @@ export default function UploadDialog({ onClose, onSave }: UploadDialogProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="upload-title"
-        className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-xl border border-hl-gold/50 bg-hl-purple-dark p-5 shadow-[0_0_40px_rgba(74,26,122,0.7)] sm:rounded-xl sm:p-6"
+        className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-xl border border-hl-gold/50 bg-gradient-to-b from-hl-purple-dark to-hl-black p-5 [animation:fade-up_0.3s_ease-out_both] shadow-[0_0_40px_rgba(155,114,200,0.3)] sm:rounded-xl sm:p-6"
       >
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 id="upload-title" className="font-serif text-xl font-semibold text-hl-gold text-glow">
@@ -172,7 +172,7 @@ export default function UploadDialog({ onClose, onSave }: UploadDialogProps) {
 
         {phase === "processing" && (
           <div className="py-6 text-center" aria-live="polite">
-            <p className="mb-3 text-hl-text">Reading the pages...</p>
+            <p className="mb-3 text-hl-text">Reading the pages... <span className="tabular-nums text-hl-gold-glow">{progress}%</span></p>
             <div
               role="progressbar"
               aria-valuemin={0}
@@ -182,7 +182,7 @@ export default function UploadDialog({ onClose, onSave }: UploadDialogProps) {
               className="h-2 overflow-hidden rounded-full bg-hl-black"
             >
               <div
-                className="h-full rounded-full bg-hl-gold transition-[width] duration-300"
+                className="hl-progress-fill h-full rounded-full transition-[width] duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>

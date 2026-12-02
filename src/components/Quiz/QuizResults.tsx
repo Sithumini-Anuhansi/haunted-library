@@ -25,7 +25,7 @@ export default function QuizResults({ attempt, fromHistory, onRetry, onNewQuiz, 
 
   return (
     <div className="flex flex-col gap-4 [animation:fade-up_0.4s_ease-out_both]">
-      <div className="flex flex-col items-center gap-2 rounded-xl border border-hl-gold/50 bg-hl-black/50 px-4 py-6 text-center shadow-[0_0_30px_rgba(201,168,76,0.2)]" data-testid="quiz-score">
+      <div className="flex flex-col items-center gap-2 rounded-xl border border-hl-gold/50 bg-hl-black/50 px-4 py-6 text-center shadow-[0_0_30px_rgba(198,161,91,0.2)]" data-testid="quiz-score">
         <p className="text-xs uppercase tracking-wider text-hl-text-muted">
           {fromHistory ? "Past trial" : "Your result"} &middot; {DIFFICULTY_LABEL[attempt.difficulty]} &middot; {QUESTION_TYPE_LABEL[attempt.questionType]}
           {fromHistory && ` \u00b7 ${new Date(attempt.createdAt).toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" })}`}
@@ -55,7 +55,7 @@ export default function QuizResults({ attempt, fromHistory, onRetry, onNewQuiz, 
               type="checkbox"
               checked={onlyMistakes}
               onChange={(e) => setOnlyMistakes(e.target.checked)}
-              className="h-4 w-4 accent-[#c9a84c]"
+              className="h-4 w-4 accent-[#c6a15b]"
             />
             Show only mistakes
           </label>

@@ -1,6 +1,6 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import type { Book } from "@/types";
-import type { BookIndex, ChatMessage, StoredChat } from "@/types/ai";
+import type { BookIndex, ChatCharacter, ChatMessage, StoredChat } from "@/types/ai";
 import type { QuizAttempt } from "@/types/quiz";
 import type { SavedSummary } from "@/types/summary";
 
@@ -99,6 +99,7 @@ export async function deleteBook(id: string): Promise<void> {
     tx.objectStore("files").delete(id),
     tx.objectStore("indexes").delete(id),
     tx.objectStore("chats").delete(id),
+    tx.objectStore("chats").delete(chatKey(id, "witch")),
     ...summaryKeys.map((key) => tx.objectStore("summaries").delete(key)),
     ...quizKeys.map((key) => tx.objectStore("quizzes").delete(key)),
     tx.done,
@@ -122,6 +123,14 @@ export async function saveBookIndex(index: BookIndex): Promise<void> {
 }
 
 const MAX_STORED_MESSAGES = 100;
+
+/**
+ * Where a character's conversation about a book is stored. The Librarian keeps the
+ * original key (the book id), so existing conversations are kept.
+ */
+export function chatKey(bookId: string, character: ChatCharacter): string {
+  return character === "librarian" ? bookId : `${bookId}::${character}`;
+}
 
 export async function getChat(bookId: string): Promise<ChatMessage[]> {
   const db = await getDB();

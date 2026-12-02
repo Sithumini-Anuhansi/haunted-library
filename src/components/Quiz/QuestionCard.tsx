@@ -17,7 +17,7 @@ export default function QuestionCard({ question, number, total, selected, onSele
     <article
       aria-label={groupLabel}
       data-testid="question-card"
-      className="relative rounded-xl border border-hl-gold/50 bg-gradient-to-b from-hl-purple-dark to-hl-black p-5 shadow-[0_0_30px_rgba(74,26,122,0.6),inset_0_0_40px_rgba(74,26,122,0.35)] [animation:fade-up_0.35s_ease-out_both] sm:p-6"
+      className="relative rounded-xl border border-hl-gold/50 bg-gradient-to-b from-hl-purple-dark to-hl-black p-5 shadow-[0_0_30px_rgba(155,114,200,0.25),inset_0_0_40px_rgba(155,114,200,0.18)] [animation:fade-up_0.35s_ease-out_both] sm:p-6"
     >
       <span aria-hidden="true" className="absolute left-3 top-3 h-3 w-3 border-l border-t border-hl-gold/70" />
       <span aria-hidden="true" className="absolute right-3 top-3 h-3 w-3 border-r border-t border-hl-gold/70" />
@@ -43,7 +43,7 @@ export default function QuestionCard({ question, number, total, selected, onSele
               onClick={() => onSelect(i)}
               className={`flex items-start gap-3 rounded-lg border px-4 py-3 text-left text-[15px] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-hl-gold-glow ${
                 active
-                  ? "scale-[1.01] border-hl-gold bg-hl-purple text-hl-gold-glow shadow-[0_0_18px_rgba(201,168,76,0.5)]"
+                  ? "scale-[1.01] border-hl-gold bg-hl-purple text-hl-gold-glow shadow-[0_0_18px_rgba(198,161,91,0.5)]"
                   : "border-hl-purple bg-hl-black/50 text-hl-text hover:border-hl-gold/60 hover:bg-hl-purple/30"
               }`}
             >

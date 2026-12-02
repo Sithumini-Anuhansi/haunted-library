@@ -42,11 +42,11 @@ export default function SummaryCard({ summary, bookTitle, onSave, saved, onDelet
   return (
     <article
       aria-label={`${MODE_INFO[summary.mode].label}${section}`}
-      className="relative mx-2 my-3 rounded-sm bg-hl-parchment px-4 pb-4 pt-6 shadow-[0_0_28px_rgba(201,168,76,0.3),inset_0_0_50px_rgba(110,75,25,0.35)] sm:px-6"
+      className="relative mx-2 my-3 rounded-sm bg-hl-parchment px-4 pb-4 pt-6 shadow-[0_0_28px_rgba(198,161,91,0.3),inset_0_0_50px_rgba(110,75,25,0.35)] sm:px-6"
     >
       {/* Rolled ends of the scroll */}
-      <span aria-hidden="true" className="absolute -top-2.5 left-[-10px] right-[-10px] h-4 rounded-full bg-gradient-to-b from-[#e8c971] via-[#c9a84c] to-[#7d6125] shadow-[0_2px_6px_rgba(0,0,0,0.5)]" />
-      <span aria-hidden="true" className="absolute -bottom-2.5 left-[-10px] right-[-10px] h-4 rounded-full bg-gradient-to-b from-[#e8c971] via-[#c9a84c] to-[#7d6125] shadow-[0_2px_6px_rgba(0,0,0,0.5)]" />
+      <span aria-hidden="true" className="absolute -top-2.5 left-[-10px] right-[-10px] h-4 rounded-full bg-gradient-to-b from-[#e8c971] via-[#c6a15b] to-[#7d6125] shadow-[0_2px_6px_rgba(0,0,0,0.5)]" />
+      <span aria-hidden="true" className="absolute -bottom-2.5 left-[-10px] right-[-10px] h-4 rounded-full bg-gradient-to-b from-[#e8c971] via-[#c6a15b] to-[#7d6125] shadow-[0_2px_6px_rgba(0,0,0,0.5)]" />
 
       <header className="mb-3 border-b border-[#8a6d2a]/40 pb-2.5">
         <h3 className="font-serif text-lg font-bold text-[#3b2a0e]">
@@ -60,7 +60,7 @@ export default function SummaryCard({ summary, bookTitle, onSave, saved, onDelet
       </header>
 
       {summary.notices.map((notice, i) => (
-        <p key={i} role="note" className="mb-3 rounded border border-[#8a6d2a]/50 bg-[#c9a84c]/20 px-3 py-2 text-xs leading-relaxed text-[#4a350d]">
+        <p key={i} role="note" className="mb-3 rounded border border-[#8a6d2a]/50 bg-[#c6a15b]/20 px-3 py-2 text-xs leading-relaxed text-[#4a350d]">
           {notice}
         </p>
       ))}

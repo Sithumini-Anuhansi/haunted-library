@@ -12,11 +12,11 @@ const PARTICLES = [
 /** Decorative gold sparks drifting upward. Place inside a `relative overflow-hidden` parent. */
 export default function FloatingParticles() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div aria-hidden="true" className="hl-decor-motion pointer-events-none absolute inset-0 overflow-hidden">
       {PARTICLES.map((p, i) => (
         <span
           key={i}
-          className="absolute bottom-0 rounded-full bg-hl-gold-glow opacity-0"
+          className={`absolute bottom-0 rounded-full opacity-0 ${i % 3 === 1 ? "bg-hl-mystic shadow-[0_0_8px_rgba(155,114,200,0.9)]" : "bg-hl-gold-glow shadow-[0_0_8px_rgba(227,199,138,0.9)]"}`}
           style={{
             left: p.left,
             width: p.size,

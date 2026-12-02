@@ -52,7 +52,7 @@ export default function ChatInput({ disabled, placeholder, onSend }: ChatInputPr
       <button
         type="submit"
         disabled={disabled || value.trim() === ""}
-        className="h-12 rounded border border-hl-gold bg-hl-purple px-4 text-sm font-medium text-hl-gold-glow shadow-[0_0_12px_rgba(201,168,76,0.3)] transition-colors hover:bg-hl-purple/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hl-gold-glow disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+        className="h-12 rounded border border-hl-gold bg-hl-purple px-4 text-sm font-medium text-hl-gold-glow shadow-[0_0_12px_rgba(198,161,91,0.3)] transition-colors hover:bg-hl-purple/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hl-gold-glow disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
       >
         Ask
       </button>

@@ -23,7 +23,7 @@ export default function QuizLoader({ progress, onStop }: { progress: QuizProgres
     >
       <div aria-hidden="true" className="relative h-20 w-20">
         <svg viewBox="0 0 80 80" className="absolute inset-0 h-full w-full animate-spin [animation-duration:6s]">
-          <circle cx="40" cy="40" r="34" fill="none" stroke="#c9a84c" strokeWidth="1.5" strokeDasharray="4 7" opacity="0.8" />
+          <circle cx="40" cy="40" r="34" fill="none" stroke="#c6a15b" strokeWidth="1.5" strokeDasharray="4 7" opacity="0.8" />
           {[0, 60, 120, 180, 240, 300].map((angle) => (
             <text
               key={angle}
@@ -31,14 +31,14 @@ export default function QuizLoader({ progress, onStop }: { progress: QuizProgres
               y="10"
               textAnchor="middle"
               fontSize="9"
-              fill="#f0c060"
+              fill="#e3c78a"
               transform={`rotate(${angle} 40 40)`}
             >
               {"\u16A0\u16B1\u16C7\u16D2\u16DF\u16A8"[angle / 60]}
             </text>
           ))}
         </svg>
-        <span className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-sm bg-hl-purple shadow-[0_0_18px_rgba(240,192,96,0.8)] ring-1 ring-hl-gold [animation:glow-pulse-eyes_1.6s_ease-in-out_infinite]" />
+        <span className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-sm bg-hl-purple shadow-[0_0_18px_rgba(227,199,138,0.8)] ring-1 ring-hl-gold [animation:glow-pulse-eyes_1.6s_ease-in-out_infinite]" />
       </div>
       <p className="text-sm text-hl-text" data-testid="quiz-progress-label">{label(progress)}</p>
       <div

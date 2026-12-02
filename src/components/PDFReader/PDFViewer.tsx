@@ -173,7 +173,7 @@ export default function PDFViewer({ doc, pageNumber, zoom, highlightQuery }: PDF
   return (
     <div ref={scrollRef} className="relative w-full overflow-x-auto pb-2">
       <div
-        className={`relative isolate mx-auto w-fit rounded-sm bg-hl-parchment shadow-[0_0_40px_rgba(74,26,122,0.65)] transition-opacity duration-300 ${
+        className={`relative isolate mx-auto w-fit rounded-sm bg-hl-parchment shadow-[0_0_40px_rgba(155,114,200,0.28)] transition-opacity duration-300 ${
           rendering ? "opacity-60" : "opacity-100"
         }`}
         style={{ minWidth: cssWidth || undefined, minHeight: rendering && drawn.page === 0 ? 360 : undefined }}

@@ -5,9 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AiError, askLibrarian, embedTexts } from "@/lib/ai-client";
 import { MAX_HISTORY_CHARS, MAX_HISTORY_TURNS, MAX_PASSAGE_CHARS, MAX_QUESTION_CHARS, RETRIEVED_PASSAGES } from "@/lib/ai-limits";
 import { buildBookIndex, type IndexProgress } from "@/lib/book-index";
-import { getBookIndex, getChat, saveChat } from "@/lib/db";
+import { chatKey, getBookIndex, getChat, saveChat } from "@/lib/db";
 import { fitsInOneRequest, selectPassages } from "@/lib/retrieval";
-import type { BookIndex, ChatMessage, HistoryTurn } from "@/types/ai";
+import type { BookIndex, ChatCharacter, ChatMessage, ExplanationDetail, HistoryTurn } from "@/types/ai";
 
 export type IndexState =
   | { kind: "loading" }
@@ -21,11 +21,19 @@ export type IndexState =
 
 interface Failure {
   question: string;
+  detail: ExplanationDetail;
   message: string;
   base: ChatMessage[];
 }
 
 const SNIPPET_CHARS = 240;
+
+/** What the reader sees when asking the Scholar Witch for another length. */
+export const LENGTH_FOLLOW_UPS = { short: "Explain that more briefly.", detailed: "Explain that in more detail." } as const;
+
+export function isLengthFollowUp(text: string): boolean {
+  return Object.values(LENGTH_FOLLOW_UPS).includes(text as (typeof LENGTH_FOLLOW_UPS)[keyof typeof LENGTH_FOLLOW_UPS]);
+}
 
 function newId(): string {
   return crypto.randomUUID();
@@ -38,7 +46,12 @@ function toHistory(previous: ChatMessage[]): HistoryTurn[] {
   }));
 }
 
-export function useLibrarian(doc: PDFDocumentProxy, bookId: string) {
+/**
+ * A grounded chat about one book. The Librarian and the Scholar Witch share the
+ * book's search index and the same ask route; each keeps its own conversation.
+ */
+export function useCharacterChat(doc: PDFDocumentProxy, bookId: string, character: ChatCharacter) {
+  const key = chatKey(bookId, character);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [historyLoaded, setHistoryLoaded] = useState(false);
   const [indexState, setIndexState] = useState<IndexState>({ kind: "loading" });
@@ -53,7 +66,7 @@ export function useLibrarian(doc: PDFDocumentProxy, bookId: string) {
     const controller = new AbortController();
     (async () => {
       try {
-        const [saved, existing] = await Promise.all([getChat(bookId), getBookIndex(bookId)]);
+        const [saved, existing] = await Promise.all([getChat(key), getBookIndex(bookId)]);
         if (controller.signal.aborted) return;
         setMessages(saved);
         setHistoryLoaded(true);
@@ -80,13 +93,13 @@ export function useLibrarian(doc: PDFDocumentProxy, bookId: string) {
         } else {
           setIndexState({
             kind: "error",
-            message: error instanceof AiError ? error.message : "The Librarian could not study this document. Please try again.",
+            message: error instanceof AiError ? error.message : "This document could not be studied. Please try again.",
           });
         }
       }
     })();
     return () => controller.abort();
-  }, [doc, bookId, attempt]);
+  }, [doc, bookId, key, attempt]);
 
   // Leaving the reader cancels any question still in flight.
   useEffect(() => {
@@ -96,15 +109,15 @@ export function useLibrarian(doc: PDFDocumentProxy, bookId: string) {
 
   const persist = useCallback(
     (next: ChatMessage[]) => {
-      saveChat(bookId, next).catch(() => {
+      saveChat(key, next).catch(() => {
         // The conversation still works for this visit if it cannot be saved.
       });
     },
-    [bookId],
+    [key],
   );
 
   const run = useCallback(
-    async (question: string, base: ChatMessage[]) => {
+    async (question: string, base: ChatMessage[], detail: ExplanationDetail) => {
       if (!index) return;
       const controller = new AbortController();
       askController.current = controller;
@@ -136,6 +149,8 @@ export function useLibrarian(doc: PDFDocumentProxy, bookId: string) {
           {
             question,
             scope,
+            character,
+            detail,
             history: toHistory(previous),
             sources: matches.map((m) => ({ page: m.page, text: m.text })),
           },
@@ -149,6 +164,7 @@ export function useLibrarian(doc: PDFDocumentProxy, bookId: string) {
           createdAt: Date.now(),
           found: reply.found,
           pages: reply.pages,
+          ...(character === "witch" ? { detail } : {}),
           sources: reply.sources
             .map((n) => matches[n - 1])
             .filter(Boolean)
@@ -164,6 +180,7 @@ export function useLibrarian(doc: PDFDocumentProxy, bookId: string) {
         }
         setFailure({
           question,
+          detail,
           base,
           message: error instanceof AiError ? error.message : "Something went wrong. Please try again.",
         });
@@ -174,23 +191,28 @@ export function useLibrarian(doc: PDFDocumentProxy, bookId: string) {
         }
       }
     },
-    [index, doc, bookId, persist],
+    [index, doc, bookId, character, persist],
   );
 
   const send = useCallback(
-    async (raw: string) => {
+    /**
+     * Sends a message. "request" is what the AI is asked when it should differ from what the
+     * reader sees, so a length follow-up can name its topic for searching.
+     */
+    async (raw: string, detail: ExplanationDetail = "standard", request?: string) => {
       const question = raw.trim().slice(0, MAX_QUESTION_CHARS);
+      const asked = (request ?? question).trim().slice(0, MAX_QUESTION_CHARS);
       if (!question || asking || indexState.kind !== "ready") return;
       const base = [...messages, { id: newId(), role: "user" as const, content: question, createdAt: Date.now() }];
       setMessages(base);
       persist(base);
-      await run(question, base);
+      await run(asked, base, detail);
     },
     [asking, indexState.kind, messages, persist, run],
   );
 
   const retry = useCallback(async () => {
-    if (failure && !asking) await run(failure.question, failure.base);
+    if (failure && !asking) await run(failure.question, failure.base, failure.detail);
   }, [failure, asking, run]);
 
   const clear = useCallback(() => {
@@ -208,4 +230,9 @@ export function useLibrarian(doc: PDFDocumentProxy, bookId: string) {
   }, []);
 
   return { messages, historyLoaded, indexState, asking, failure, send, retry, clear, rebuild };
+}
+
+/** The Librarian's chat, unchanged for existing callers. */
+export function useLibrarian(doc: PDFDocumentProxy, bookId: string) {
+  return useCharacterChat(doc, bookId, "librarian");
 }

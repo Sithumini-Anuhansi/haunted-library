@@ -276,3 +276,13 @@ Tasks are ordered so each stage produces a testable, runnable state. Complete an
 | `zod` | Request body validation on AI routes | `dependencies` |
 
 No other new dependencies should be added without updating this list and justifying the addition.
+
+---
+
+## Stage 10 — Enchanted Characters
+
+- [x] Add `character` ("librarian" | "witch") and `detail` to the ask request; give the Scholar Witch her own system prompt while keeping the same retrieval and grounding checks.
+- [x] Generalise the chat hook (`useCharacterChat`) so both characters share the book index; store the Witch's conversation under its own key.
+- [x] Build the Examiner on the existing `generateQuiz` pipeline with deterministic hints (`useExaminer`).
+- [x] Character cards, the reader's Characters panel and the library section; `?character=` opens a character directly.
+- **Verify:** all three characters on several PDFs, loading, empty input, scanned PDFs, API errors, lint and build.

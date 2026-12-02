@@ -38,7 +38,7 @@ export default function QuizProgress({ index, answers, onJump }: QuizProgressPro
               aria-current={i === index ? "step" : undefined}
               className={`flex h-7 w-7 items-center justify-center rounded-full border text-xs transition-all focus-visible:outline-2 focus-visible:outline-hl-gold-glow ${
                 i === index
-                  ? "scale-110 border-hl-gold-glow bg-hl-purple text-hl-gold-glow shadow-[0_0_10px_rgba(240,192,96,0.6)]"
+                  ? "scale-110 border-hl-gold-glow bg-hl-purple text-hl-gold-glow shadow-[0_0_10px_rgba(227,199,138,0.6)]"
                   : answer !== null
                     ? "border-hl-gold/70 bg-hl-gold/25 text-hl-gold-glow"
                     : "border-hl-purple text-hl-text-muted hover:border-hl-gold/50"

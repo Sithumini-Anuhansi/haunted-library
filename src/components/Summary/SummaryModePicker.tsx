@@ -22,7 +22,7 @@ export default function SummaryModePicker({ value, onChange, disabled }: Summary
             onClick={() => onChange(mode)}
             className={`flex flex-col gap-0.5 rounded-lg border px-3 py-2.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-hl-gold-glow disabled:cursor-not-allowed disabled:opacity-60 ${
               active
-                ? "border-hl-gold bg-hl-purple text-hl-gold-glow shadow-[0_0_14px_rgba(201,168,76,0.4)]"
+                ? "border-hl-gold bg-hl-purple text-hl-gold-glow shadow-[0_0_14px_rgba(198,161,91,0.4)]"
                 : "border-hl-purple bg-hl-black/40 text-hl-text hover:border-hl-gold/60"
             }`}
           >

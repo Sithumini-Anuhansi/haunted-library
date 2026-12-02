@@ -8,14 +8,15 @@ export const SUGGESTED_QUESTIONS = [
 interface SuggestedQuestionsProps {
   onPick: (question: string) => void;
   disabled: boolean;
+  questions?: string[];
 }
 
-export default function SuggestedQuestions({ onPick, disabled }: SuggestedQuestionsProps) {
+export default function SuggestedQuestions({ onPick, disabled, questions = SUGGESTED_QUESTIONS }: SuggestedQuestionsProps) {
   return (
     <div className="flex flex-col gap-2" role="group" aria-label="Suggested questions">
       <p className="text-xs uppercase tracking-wider text-hl-text-muted">Try asking</p>
       <div className="flex flex-wrap gap-2">
-        {SUGGESTED_QUESTIONS.map((question) => (
+        {questions.map((question) => (
           <button
             key={question}
             type="button"

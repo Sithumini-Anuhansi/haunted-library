@@ -22,7 +22,7 @@ function inline(text: string, onGoToPage: (page: number) => void): ReactNode[] {
           type="button"
           onClick={() => onGoToPage(first)}
           aria-label={`Go to page ${first}`}
-          className="mx-0.5 rounded-full border border-[#8a6d2a]/70 bg-[#c9a84c]/25 px-1.5 py-px align-baseline text-[0.8em] font-medium text-[#5a4210] transition-colors hover:bg-[#c9a84c]/55 focus-visible:outline-2 focus-visible:outline-[#5a4210]"
+          className="mx-0.5 rounded-full border border-[#8a6d2a]/70 bg-[#c6a15b]/25 px-1.5 py-px align-baseline text-[0.8em] font-medium text-[#5a4210] transition-colors hover:bg-[#c6a15b]/55 focus-visible:outline-2 focus-visible:outline-[#5a4210]"
         >
           {ref[1].replace(/\s+/g, " ").trim()}
         </button>

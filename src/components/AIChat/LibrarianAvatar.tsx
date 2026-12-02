@@ -16,7 +16,7 @@ export default function LibrarianAvatar({ size = 40, thinking = false }: Librari
       viewBox="0 0 64 64"
       role="img"
       aria-label="The Librarian"
-      className="shrink-0 drop-shadow-[0_0_8px_rgba(201,168,76,0.45)]"
+      className="shrink-0 drop-shadow-[0_0_8px_rgba(198,161,91,0.45)]"
     >
       <defs>
         <radialGradient id={`${id}-bg`} cx="50%" cy="35%" r="70%">
@@ -27,17 +27,17 @@ export default function LibrarianAvatar({ size = 40, thinking = false }: Librari
           <circle cx="32" cy="32" r="30" />
         </clipPath>
       </defs>
-      <circle cx="32" cy="32" r="30" fill={`url(#${id}-bg)`} stroke="#c9a84c" strokeWidth="2" />
+      <circle cx="32" cy="32" r="30" fill={`url(#${id}-bg)`} stroke="#c6a15b" strokeWidth="2" />
       <g clipPath={`url(#${id}-clip)`}>
         {/* Hood and robe */}
-        <path d="M32 8c-11 0-17 10-17 24v26h34V32C49 18 43 8 32 8z" fill="#2e1050" stroke="#c9a84c" strokeWidth="1.2" />
+        <path d="M32 8c-11 0-17 10-17 24v26h34V32C49 18 43 8 32 8z" fill="#2e1050" stroke="#c6a15b" strokeWidth="1.2" />
         {/* Shadowed face */}
         <ellipse cx="32" cy="33" rx="10.5" ry="12.5" fill="#07040c" />
         {/* Glowing eyes */}
         <g
-          fill="#f0c060"
+          fill="#e3c78a"
           style={{
-            filter: "drop-shadow(0 0 3px #f0c060)",
+            filter: "drop-shadow(0 0 3px #e3c78a)",
             animation: thinking ? "glow-pulse-eyes 1.2s ease-in-out infinite" : undefined,
           }}
         >
@@ -45,10 +45,10 @@ export default function LibrarianAvatar({ size = 40, thinking = false }: Librari
           <ellipse cx="36.5" cy="32" rx="2.4" ry="1.8" />
         </g>
         {/* Open book */}
-        <path d="M20 54c4-3 8-3 12 0 4-3 8-3 12 0v6H20z" fill="#c9a84c" opacity="0.9" />
+        <path d="M20 54c4-3 8-3 12 0 4-3 8-3 12 0v6H20z" fill="#c6a15b" opacity="0.9" />
         <path d="M32 54v6" stroke="#2e1050" strokeWidth="1" />
         {/* Sigil above the hood */}
-        <path d="M32 3.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#f0c060" />
+        <path d="M32 3.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#e3c78a" />
       </g>
     </svg>
   );

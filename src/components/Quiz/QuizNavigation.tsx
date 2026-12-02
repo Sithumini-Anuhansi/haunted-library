@@ -32,7 +32,7 @@ export default function QuizNavigation(props: QuizNavigationProps) {
             onClick={props.onSubmit}
             className={`rounded border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-hl-gold-glow ${
               last || props.unanswered === 0
-                ? "border-hl-gold bg-hl-purple text-hl-gold-glow shadow-[0_0_14px_rgba(201,168,76,0.45)] hover:bg-hl-purple/80"
+                ? "border-hl-gold bg-hl-purple text-hl-gold-glow shadow-[0_0_14px_rgba(198,161,91,0.45)] hover:bg-hl-purple/80"
                 : "border-hl-purple text-hl-text hover:border-hl-gold/60"
             }`}
           >

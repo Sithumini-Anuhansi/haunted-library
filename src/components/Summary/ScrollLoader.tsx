@@ -10,7 +10,7 @@ export default function ScrollLoader() {
         />
       ))}
       <div
-        className="relative w-40 origin-center rounded-sm bg-hl-parchment px-4 py-5 shadow-[0_0_24px_rgba(201,168,76,0.45)]"
+        className="relative w-40 origin-center rounded-sm bg-hl-parchment px-4 py-5 shadow-[0_0_24px_rgba(198,161,91,0.45)]"
         style={{ animation: "scroll-unfurl 2.4s ease-in-out infinite" }}
       >
         <span className="absolute -top-2 left-[-6px] right-[-6px] h-3 rounded-full bg-gradient-to-b from-[#e0c06a] to-[#8a6d2a]" />

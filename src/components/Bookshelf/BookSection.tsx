@@ -18,8 +18,8 @@ export default function BookSection({ id, title, books, ...actions }: BookSectio
         <span className="text-sm font-normal text-hl-text-muted">{books.length}</span>
       </h2>
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-5">
-        {books.map((book) => (
-          <li key={book.id} className="flex">
+        {books.map((book, i) => (
+          <li key={book.id} className="flex [animation:fade-up_0.5s_ease-out_both]" style={{ animationDelay: `${Math.min(i, 10) * 50}ms` }}>
             <div className="w-full">
               <BookCard book={book} {...actions} />
             </div>

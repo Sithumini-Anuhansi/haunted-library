@@ -63,7 +63,7 @@ export default function SummaryPanel({ doc, bookId, bookTitle, onGoToPage, onClo
   return (
     <section
       aria-label="Spell of Summarization"
-      className="flex flex-col gap-5 rounded-lg border border-hl-gold/40 bg-hl-purple-dark/90 p-4 shadow-[0_0_30px_rgba(74,26,122,0.5)] sm:p-5"
+      className="flex flex-col gap-5 rounded-lg border border-hl-gold/40 bg-hl-purple-dark/90 p-4 shadow-[0_0_30px_rgba(155,114,200,0.2)] sm:p-5"
       onKeyDown={(e) => {
         if (e.key === "Escape" && !working && (e.target as HTMLElement).tagName !== "SELECT") onClose();
       }}
@@ -98,7 +98,7 @@ export default function SummaryPanel({ doc, bookId, bookTitle, onGoToPage, onClo
             type="button"
             onClick={cast}
             disabled={working || !resolved.ok}
-            className="rounded-md border border-hl-gold bg-hl-purple px-5 py-2.5 font-medium tracking-wide text-hl-gold-glow shadow-[0_0_14px_rgba(201,168,76,0.4)] transition-colors hover:bg-hl-purple/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hl-gold-glow disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+            className="rounded-md border border-hl-gold bg-hl-purple px-5 py-2.5 font-medium tracking-wide text-hl-gold-glow shadow-[0_0_14px_rgba(198,161,91,0.4)] transition-colors hover:bg-hl-purple/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hl-gold-glow disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
           >
             Cast the spell: {MODE_INFO[mode].label}
           </button>
