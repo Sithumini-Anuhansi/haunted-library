@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Haunted Library
+
+An AI-powered digital library with a gothic, magical theme. Upload PDF books, read them in the browser, ask an AI questions about their content, listen to pages read aloud, and generate summaries and quizzes.
+
+> **Status:** In development. The specification is complete (see [`.kiro/specs/haunted-library`](.kiro/specs/haunted-library)). The features below are the planned MVP and are implemented stage by stage.
+
+## Features
+
+- **Haunted Entrance:** an animated landing page with an "Enter Library" button.
+- **Magical Bookshelf:** upload PDFs, browse them as glowing book cards, search by title, open or delete a book.
+- **Living Book:** PDF.js page rendering, previous/next and jump-to-page navigation, and reading progress that resumes where you left off.
+- **AI Guardian:** ask questions about the open book. Answers use the document's text, cite page numbers, and say so when the answer is not in the document.
+- **Whispering Pages:** read the current page aloud with the browser's SpeechSynthesis API. Play, pause, resume, choose a voice, adjust speed, and see the spoken text highlighted where the browser supports it.
+- **AI Learning Tools:** generate a summary with key points, or a multiple-choice quiz with explanations.
+
+## Tech Stack
+
+| Area | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS v4, CSS keyframe animations |
+| PDF | PDF.js (`pdfjs-dist`) for rendering and text extraction |
+| Storage | IndexedDB (books, via `idb`), localStorage (reading progress) |
+| Speech | Browser SpeechSynthesis API |
+| AI | Server-side Route Handlers calling an OpenAI-compatible LLM API |
+| Validation | Zod on AI route inputs |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20 or later
+- An API key for an OpenAI-compatible LLM provider (only needed for the AI features)
+
+### Setup
+
+```bash
+npm install
+```
+
+Create `.env.local` in the project root:
+
+```env
+LLM_API_KEY=your-api-key
+LLM_BASE_URL=https://api.openai.com/v1
+LLM_MODEL=gpt-4o-mini
+```
+
+These variables are read on the server only and are never sent to the browser.
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Run the production build |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## How It Works
 
-To learn more about Next.js, take a look at the following resources:
+- PDF files are stored in your browser's IndexedDB. The PDF itself is never uploaded to the server.
+- Only extracted plain text (capped at 32,000 characters per request) is sent to the AI routes: `/api/ai/ask`, `/api/ai/summarise` and `/api/ai/quiz`.
+- Text-to-speech runs entirely in the browser. Available voices depend on your browser and operating system.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/          Pages and API route handlers
+  components/   UI components (Entrance, Bookshelf, PDFReader, AIChat, VoicePlayer, ui)
+  hooks/        useLibrary, usePDFDocument, useSpeech, useAI, ...
+  context/      ReaderContext
+  lib/          IndexedDB helpers, PDF.js setup, server-only LLM client
+  types/        Shared TypeScript types
+.kiro/specs/    Requirements, design and implementation tasks
+```
 
-## Deploy on Vercel
+## Documentation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Requirements](.kiro/specs/haunted-library/requirements.md)
+- [Design](.kiro/specs/haunted-library/design.md)
+- [Implementation tasks](.kiro/specs/haunted-library/tasks.md)
