@@ -150,3 +150,15 @@ export async function getPageText(doc: PDFDocumentProxy, pageNumber: number): Pr
   pages.set(pageNumber, text);
   return text;
 }
+
+/** First page in [from, to] that has readable text, or null when none does. */
+export async function findPageWithText(
+  doc: PDFDocumentProxy,
+  from: number,
+  to: number,
+): Promise<number | null> {
+  for (let page = from; page <= to; page++) {
+    if (/[\p{L}\p{N}]/u.test(await getPageText(doc, page))) return page;
+  }
+  return null;
+}

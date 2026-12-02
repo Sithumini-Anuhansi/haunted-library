@@ -1,19 +1,22 @@
 interface ReadingProgressProps {
   page: number;
   pageCount: number;
+  /** What is being counted. Pages by default; the voice reader counts sentences. */
+  unit?: string;
+  label?: string;
 }
 
-export default function ReadingProgress({ page, pageCount }: ReadingProgressProps) {
+export default function ReadingProgress({ page, pageCount, unit = "Page", label = "Reading progress" }: ReadingProgressProps) {
   const percent = pageCount > 0 ? Math.round((page / pageCount) * 100) : 0;
   return (
     <div className="flex flex-col gap-1.5">
       <div
         role="progressbar"
-        aria-label="Reading progress"
+        aria-label={label}
         aria-valuemin={1}
         aria-valuemax={pageCount}
         aria-valuenow={page}
-        aria-valuetext={`Page ${page} of ${pageCount}, ${percent} percent`}
+        aria-valuetext={`${unit} ${page} of ${pageCount}, ${percent} percent`}
         className="h-1.5 overflow-hidden rounded-full bg-hl-purple-dark"
       >
         <div
@@ -22,7 +25,7 @@ export default function ReadingProgress({ page, pageCount }: ReadingProgressProp
         />
       </div>
       <p className="text-right text-xs text-hl-text-muted">
-        Page {page} of {pageCount} &middot; {percent}% read
+        {unit} {page} of {pageCount} &middot; {percent}% read
       </p>
     </div>
   );

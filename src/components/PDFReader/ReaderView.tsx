@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import FloatingParticles from "@/components/ui/FloatingParticles";
+import VoiceReader from "@/components/VoicePlayer/VoiceReader";
 import { usePdfSearch } from "@/hooks/usePdfSearch";
 import { getBook, getBookFile, updateBook } from "@/lib/db";
 import { loadPdfjs } from "@/lib/pdf";
@@ -45,6 +46,7 @@ export default function ReaderView() {
   const [bookmarks, setBookmarks] = useState<number[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
+  const [voiceOpen, setVoiceOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [fullscreenSupported] = useState(
@@ -217,6 +219,7 @@ export default function ReaderView() {
           zoom={zoom}
           bookmarks={bookmarks}
           searchOpen={searchOpen}
+          voiceOpen={voiceOpen}
           isFullscreen={isFullscreen}
           fullscreenSupported={fullscreenSupported}
           stickyTop={isFullscreen ? "0px" : NAVBAR_OFFSET}
@@ -226,6 +229,7 @@ export default function ReaderView() {
           onZoomReset={zoomReset}
           onToggleBookmark={toggleBookmark}
           onToggleSearch={() => setSearchOpen((v) => !v)}
+          onToggleVoice={() => setVoiceOpen((v) => !v)}
           onToggleFullscreen={toggleFullscreen}
           onDownload={download}
         />
@@ -254,6 +258,16 @@ export default function ReaderView() {
             results={search.results}
             scanned={search.scanned}
             total={search.total}
+          />
+        )}
+
+        {voiceOpen && (
+          <VoiceReader
+            doc={doc}
+            page={page}
+            pageCount={pageCount}
+            onPageChange={goTo}
+            onClose={() => setVoiceOpen(false)}
           />
         )}
 
