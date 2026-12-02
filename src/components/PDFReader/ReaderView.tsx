@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import LibrarianPanel from "@/components/AIChat/LibrarianPanel";
 import FloatingParticles from "@/components/ui/FloatingParticles";
+import SummaryPanel from "@/components/Summary/SummaryPanel";
 import VoiceReader from "@/components/VoicePlayer/VoiceReader";
 import { usePdfSearch } from "@/hooks/usePdfSearch";
 import { getBook, getBookFile, updateBook } from "@/lib/db";
@@ -49,6 +50,7 @@ export default function ReaderView() {
   const [searchText, setSearchText] = useState("");
   const [voiceOpen, setVoiceOpen] = useState(false);
   const [librarianOpen, setLibrarianOpen] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [fullscreenSupported] = useState(
@@ -223,6 +225,7 @@ export default function ReaderView() {
           searchOpen={searchOpen}
           voiceOpen={voiceOpen}
           librarianOpen={librarianOpen}
+          summaryOpen={summaryOpen}
           isFullscreen={isFullscreen}
           fullscreenSupported={fullscreenSupported}
           stickyTop={isFullscreen ? "0px" : NAVBAR_OFFSET}
@@ -234,6 +237,7 @@ export default function ReaderView() {
           onToggleSearch={() => setSearchOpen((v) => !v)}
           onToggleVoice={() => setVoiceOpen((v) => !v)}
           onToggleLibrarian={() => setLibrarianOpen((v) => !v)}
+          onToggleSummary={() => setSummaryOpen((v) => !v)}
           onToggleFullscreen={toggleFullscreen}
           onDownload={download}
         />
@@ -272,6 +276,17 @@ export default function ReaderView() {
             bookId={bookId}
             onGoToPage={goTo}
             onClose={() => setLibrarianOpen(false)}
+          />
+        )}
+
+        {summaryOpen && (
+          <SummaryPanel
+            key={bookId}
+            doc={doc}
+            bookId={bookId}
+            bookTitle={book.title}
+            onGoToPage={goTo}
+            onClose={() => setSummaryOpen(false)}
           />
         )}
 

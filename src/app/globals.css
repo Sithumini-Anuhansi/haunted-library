@@ -76,6 +76,21 @@ body {
   50% { opacity: 1; }
 }
 
+@keyframes scroll-unfurl {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes ink-write {
+  0% { transform: scaleX(0); opacity: 0.3; }
+  60%, 100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(0.6); }
+  50% { opacity: 1; transform: translateY(-10px) scale(1); }
+}
+
 @keyframes sound-wave {
   0%, 100% { transform: scaleY(0.25); }
   50% { transform: scaleY(1); }

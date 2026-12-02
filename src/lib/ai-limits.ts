@@ -20,3 +20,16 @@ export const MAX_EMBED_BODY_BYTES = 256 * 1024;
 
 export const ASK_REQUESTS_PER_MINUTE = 20;
 export const EMBED_REQUESTS_PER_MINUTE = 120;
+
+/** Spell of Summarization. Large documents are split into groups, summarised, then combined. */
+export const SUMMARY_REQUESTS_PER_MINUTE = 40;
+export const MAX_SUMMARY_BODY_BYTES = 96 * 1024;
+export const MAX_SUMMARY_INPUT_CHARS = 16_000;
+export const MAX_SUMMARY_LABEL_CHARS = 200;
+/** Text this short is summarised in a single request. */
+export const SUMMARY_DIRECT_CHARS = 14_000;
+export const SUMMARY_GROUP_CHARS = 9_000;
+/** Longer documents are sampled evenly down to this many groups, and the reader is told. */
+export const SUMMARY_MAX_GROUPS = 16;
+export const SUMMARY_MERGE_BATCH_CHARS = 12_000;
+export const SUMMARY_CONCURRENCY = 2;

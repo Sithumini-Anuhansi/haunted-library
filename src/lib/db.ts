@@ -1,9 +1,10 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import type { Book } from "@/types";
 import type { BookIndex, ChatMessage, StoredChat } from "@/types/ai";
+import type { SavedSummary } from "@/types/summary";
 
 const DB_NAME = "haunted-library-db";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 interface LibraryDB extends DBSchema {
   /** Lightweight metadata, safe to load all at once. */
@@ -14,6 +15,8 @@ interface LibraryDB extends DBSchema {
   indexes: { key: string; value: BookIndex };
   /** The Librarian conversation, one record per book. */
   chats: { key: string; value: StoredChat };
+  /** Saved summaries from the Spell of Summarization. */
+  summaries: { key: string; value: SavedSummary; indexes: { bookId: string } };
 }
 
 let dbPromise: Promise<IDBPDatabase<LibraryDB>> | null = null;
@@ -29,6 +32,9 @@ function getDB(): Promise<IDBPDatabase<LibraryDB>> {
         if (oldVersion < 2) {
           db.createObjectStore("indexes", { keyPath: "bookId" });
           db.createObjectStore("chats", { keyPath: "bookId" });
+        }
+        if (oldVersion < 3) {
+          db.createObjectStore("summaries", { keyPath: "id" }).createIndex("bookId", "bookId");
         }
       },
     });
@@ -79,16 +85,17 @@ export async function updateBook(
 
 export async function deleteBook(id: string): Promise<void> {
   const db = await getDB();
-  const tx = db.transaction(["books", "files", "indexes", "chats"], "readwrite");
+  const tx = db.transaction(["books", "files", "indexes", "chats", "summaries"], "readwrite");
+  const summaryKeys = await tx.objectStore("summaries").index("bookId").getAllKeys(id);
   await Promise.all([
     tx.objectStore("books").delete(id),
     tx.objectStore("files").delete(id),
     tx.objectStore("indexes").delete(id),
     tx.objectStore("chats").delete(id),
+    ...summaryKeys.map((key) => tx.objectStore("summaries").delete(key)),
     tx.done,
   ]);
 }
-
 /** Used by the reader in the next phase. */
 export async function getBookFile(id: string): Promise<Blob | undefined> {
   const db = await getDB();
@@ -120,4 +127,20 @@ export async function saveChat(bookId: string, messages: ChatMessage[]): Promise
     return;
   }
   await db.put("chats", { bookId, messages: messages.slice(-MAX_STORED_MESSAGES) });
+}
+
+export async function getSummaries(bookId: string): Promise<SavedSummary[]> {
+  const db = await getDB();
+  const all = await db.getAllFromIndex("summaries", "bookId", bookId);
+  return all.sort((a, b) => b.createdAt - a.createdAt);
+}
+
+export async function saveSummary(summary: SavedSummary): Promise<void> {
+  const db = await getDB();
+  await db.put("summaries", summary);
+}
+
+export async function deleteSummary(id: string): Promise<void> {
+  const db = await getDB();
+  await db.delete("summaries", id);
 }

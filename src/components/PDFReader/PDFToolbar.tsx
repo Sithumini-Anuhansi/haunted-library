@@ -13,6 +13,7 @@ interface PDFToolbarProps {
   searchOpen: boolean;
   voiceOpen: boolean;
   librarianOpen: boolean;
+  summaryOpen: boolean;
   isFullscreen: boolean;
   fullscreenSupported: boolean;
   /** Pins the toolbar below the site navigation bar. */
@@ -25,6 +26,7 @@ interface PDFToolbarProps {
   onToggleSearch: () => void;
   onToggleVoice: () => void;
   onToggleLibrarian: () => void;
+  onToggleSummary: () => void;
   onToggleFullscreen: () => void;
   onDownload: () => void;
 }
@@ -61,6 +63,12 @@ export default function PDFToolbar(props: PDFToolbarProps) {
           <svg {...iconProps}>
             <path d="M12 3c-4.4 0-7 3.2-7 7.5V21h14V10.5C19 6.2 16.4 3 12 3z" />
             <path d="M9.5 11h.01M14.5 11h.01" strokeWidth={2.6} />
+          </svg>
+        </IconButton>
+        <IconButton label="Spell of Summarization" active={props.summaryOpen} onClick={props.onToggleSummary}>
+          <svg {...iconProps}>
+            <path d="M7 4h11a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-1M7 4a2 2 0 0 0-2 2v11a3 3 0 0 0 3 3h9a2 2 0 0 0 2-2V9" />
+            <path d="M9 12h6M9 16h4" />
           </svg>
         </IconButton>
         <IconButton label="Whispering Pages (read aloud)" active={props.voiceOpen} onClick={props.onToggleVoice}>

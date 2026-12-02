@@ -101,13 +101,14 @@ export interface ChatTurn {
   content: string;
 }
 
-export async function createChatCompletion(messages: ChatTurn[]): Promise<string> {
+export async function createChatCompletion(messages: ChatTurn[], options: { json?: boolean } = {}): Promise<string> {
   const { chatModel } = config();
   const result = (await post("/chat/completions", {
     model: chatModel,
     messages,
     temperature: 0.2,
-    response_format: { type: "json_object" },
+    // JSON mode suits short structured replies; long prose is more reliable as plain text.
+    ...(options.json === false ? {} : { response_format: { type: "json_object" } }),
   })) as { choices?: { message?: { content?: unknown } }[] };
   const content = result.choices?.[0]?.message?.content;
   if (typeof content !== "string" || !content.trim()) {

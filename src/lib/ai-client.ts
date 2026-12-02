@@ -1,4 +1,5 @@
 import type { ApiErrorBody, AskRequest, AskResponse, EmbedResponse } from "@/types/ai";
+import type { SummarizeRequest, SummarizeResponse } from "@/types/summary";
 
 /** An error from the AI routes with a message that is safe to show to the reader. */
 export class AiError extends Error {
@@ -76,4 +77,10 @@ export function embedTexts(texts: string[], signal?: AbortSignal): Promise<Embed
 
 export function askLibrarian(request: AskRequest, signal?: AbortSignal): Promise<AskResponse> {
   return postJson<AskResponse>("/api/ai/ask", request, signal);
+}
+
+
+/** One step of a summary. Retried automatically when the AI service is rate limited. */
+export function summarizeText(request: SummarizeRequest, signal?: AbortSignal): Promise<SummarizeResponse> {
+  return withRetry(() => postJson<SummarizeResponse>("/api/ai/summarize", request, signal), signal);
 }
