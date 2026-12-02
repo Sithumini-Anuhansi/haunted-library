@@ -1,5 +1,9 @@
 # Haunted Library
 
+<p align="center">
+  <img src="public/images/haunted-library-logo.png" alt="Haunted Library Logo" />
+</p>
+
 An AI-powered digital library with a gothic, magical theme. Upload PDF books, read them in the browser, ask an AI questions about their content, listen to pages read aloud, and generate summaries and quizzes.
 
 > **Status:** In development. The specification is complete (see [`.kiro/specs/haunted-library`](.kiro/specs/haunted-library)). The features below are the planned MVP and are implemented stage by stage.
