@@ -74,7 +74,8 @@ const replySchema = z.object({
 export const UNGROUNDED_MESSAGE =
   "I searched the passages I could reach, but I cannot tie an answer to a specific page of this book, so I will not guess.";
 
-function extractJson(raw: string): unknown {
+/** Parses a JSON object from a model reply, tolerating text or a code fence around it. */
+export function extractJson(raw: string): unknown {
   try {
     return JSON.parse(raw);
   } catch {

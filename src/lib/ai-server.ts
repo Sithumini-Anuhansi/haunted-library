@@ -16,7 +16,8 @@ export class AiServiceError extends Error {
   }
 }
 
-const REQUEST_TIMEOUT_MS = 45_000;
+/** Long structured replies (quizzes, detailed summaries) can take a free model over a minute. */
+const REQUEST_TIMEOUT_MS = 90_000;
 
 function config() {
   const apiKey = process.env.LLM_API_KEY?.trim();
@@ -74,7 +75,11 @@ async function post(path: string, body: unknown): Promise<unknown> {
 
   try {
     return await response.json();
-  } catch {
+  } catch (error) {
+    // The time limit can run out while the reply is still arriving.
+    if (error instanceof DOMException && (error.name === "TimeoutError" || error.name === "AbortError")) {
+      throw new AiServiceError(504, "timeout", "The AI service took too long to answer. Please try again.");
+    }
     throw new AiServiceError(502, "bad_response", "The AI service sent a reply that could not be read.");
   }
 }

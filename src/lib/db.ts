@@ -1,10 +1,11 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import type { Book } from "@/types";
 import type { BookIndex, ChatMessage, StoredChat } from "@/types/ai";
+import type { QuizAttempt } from "@/types/quiz";
 import type { SavedSummary } from "@/types/summary";
 
 const DB_NAME = "haunted-library-db";
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 
 interface LibraryDB extends DBSchema {
   /** Lightweight metadata, safe to load all at once. */
@@ -17,6 +18,8 @@ interface LibraryDB extends DBSchema {
   chats: { key: string; value: StoredChat };
   /** Saved summaries from the Spell of Summarization. */
   summaries: { key: string; value: SavedSummary; indexes: { bookId: string } };
+  /** Trial of Knowledge attempts. */
+  quizzes: { key: string; value: QuizAttempt; indexes: { bookId: string } };
 }
 
 let dbPromise: Promise<IDBPDatabase<LibraryDB>> | null = null;
@@ -35,6 +38,9 @@ function getDB(): Promise<IDBPDatabase<LibraryDB>> {
         }
         if (oldVersion < 3) {
           db.createObjectStore("summaries", { keyPath: "id" }).createIndex("bookId", "bookId");
+        }
+        if (oldVersion < 4) {
+          db.createObjectStore("quizzes", { keyPath: "id" }).createIndex("bookId", "bookId");
         }
       },
     });
@@ -85,14 +91,16 @@ export async function updateBook(
 
 export async function deleteBook(id: string): Promise<void> {
   const db = await getDB();
-  const tx = db.transaction(["books", "files", "indexes", "chats", "summaries"], "readwrite");
+  const tx = db.transaction(["books", "files", "indexes", "chats", "summaries", "quizzes"], "readwrite");
   const summaryKeys = await tx.objectStore("summaries").index("bookId").getAllKeys(id);
+  const quizKeys = await tx.objectStore("quizzes").index("bookId").getAllKeys(id);
   await Promise.all([
     tx.objectStore("books").delete(id),
     tx.objectStore("files").delete(id),
     tx.objectStore("indexes").delete(id),
     tx.objectStore("chats").delete(id),
     ...summaryKeys.map((key) => tx.objectStore("summaries").delete(key)),
+    ...quizKeys.map((key) => tx.objectStore("quizzes").delete(key)),
     tx.done,
   ]);
 }
@@ -143,4 +151,15 @@ export async function saveSummary(summary: SavedSummary): Promise<void> {
 export async function deleteSummary(id: string): Promise<void> {
   const db = await getDB();
   await db.delete("summaries", id);
+}
+
+export async function getQuizAttempts(bookId: string): Promise<QuizAttempt[]> {
+  const db = await getDB();
+  const all = await db.getAllFromIndex("quizzes", "bookId", bookId);
+  return all.sort((a, b) => b.createdAt - a.createdAt);
+}
+
+export async function saveQuizAttempt(attempt: QuizAttempt): Promise<void> {
+  const db = await getDB();
+  await db.put("quizzes", attempt);
 }

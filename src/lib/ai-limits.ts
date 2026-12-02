@@ -33,3 +33,11 @@ export const SUMMARY_GROUP_CHARS = 9_000;
 export const SUMMARY_MAX_GROUPS = 16;
 export const SUMMARY_MERGE_BATCH_CHARS = 12_000;
 export const SUMMARY_CONCURRENCY = 2;
+
+/** Trial of Knowledge. A quiz is written in one or two requests from passages spread across the document. */
+export const QUIZ_REQUESTS_PER_MINUTE = 20;
+export const MAX_QUIZ_BODY_BYTES = 64 * 1024;
+export const MAX_QUIZ_INPUT_CHARS = 14_000;
+export const QUIZ_INPUT_CHARS = 13_000;
+export const QUIZ_GROUP_CHARS = 2_500;
+export const MAX_QUESTIONS_PER_REQUEST = 12;

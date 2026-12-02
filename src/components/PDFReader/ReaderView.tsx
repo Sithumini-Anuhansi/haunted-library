@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import LibrarianPanel from "@/components/AIChat/LibrarianPanel";
 import FloatingParticles from "@/components/ui/FloatingParticles";
+import QuizPanel from "@/components/Quiz/QuizPanel";
 import SummaryPanel from "@/components/Summary/SummaryPanel";
 import VoiceReader from "@/components/VoicePlayer/VoiceReader";
 import { usePdfSearch } from "@/hooks/usePdfSearch";
@@ -51,6 +52,7 @@ export default function ReaderView() {
   const [voiceOpen, setVoiceOpen] = useState(false);
   const [librarianOpen, setLibrarianOpen] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const [quizOpen, setQuizOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [fullscreenSupported] = useState(
@@ -226,6 +228,7 @@ export default function ReaderView() {
           voiceOpen={voiceOpen}
           librarianOpen={librarianOpen}
           summaryOpen={summaryOpen}
+          quizOpen={quizOpen}
           isFullscreen={isFullscreen}
           fullscreenSupported={fullscreenSupported}
           stickyTop={isFullscreen ? "0px" : NAVBAR_OFFSET}
@@ -238,6 +241,7 @@ export default function ReaderView() {
           onToggleVoice={() => setVoiceOpen((v) => !v)}
           onToggleLibrarian={() => setLibrarianOpen((v) => !v)}
           onToggleSummary={() => setSummaryOpen((v) => !v)}
+          onToggleQuiz={() => setQuizOpen((v) => !v)}
           onToggleFullscreen={toggleFullscreen}
           onDownload={download}
         />
@@ -287,6 +291,17 @@ export default function ReaderView() {
             bookTitle={book.title}
             onGoToPage={goTo}
             onClose={() => setSummaryOpen(false)}
+          />
+        )}
+
+        {quizOpen && (
+          <QuizPanel
+            key={bookId}
+            doc={doc}
+            bookId={bookId}
+            bookTitle={book.title}
+            onGoToPage={goTo}
+            onClose={() => setQuizOpen(false)}
           />
         )}
 

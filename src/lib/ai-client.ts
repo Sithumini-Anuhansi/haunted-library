@@ -1,4 +1,5 @@
 import type { ApiErrorBody, AskRequest, AskResponse, EmbedResponse } from "@/types/ai";
+import type { QuizGenerateRequest, QuizGenerateResponse } from "@/types/quiz";
 import type { SummarizeRequest, SummarizeResponse } from "@/types/summary";
 
 /** An error from the AI routes with a message that is safe to show to the reader. */
@@ -83,4 +84,9 @@ export function askLibrarian(request: AskRequest, signal?: AbortSignal): Promise
 /** One step of a summary. Retried automatically when the AI service is rate limited. */
 export function summarizeText(request: SummarizeRequest, signal?: AbortSignal): Promise<SummarizeResponse> {
   return withRetry(() => postJson<SummarizeResponse>("/api/ai/summarize", request, signal), signal);
+}
+
+/** Asks for quiz questions. Retried automatically when the AI service is rate limited. */
+export function generateQuizQuestions(request: QuizGenerateRequest, signal?: AbortSignal): Promise<QuizGenerateResponse> {
+  return withRetry(() => postJson<QuizGenerateResponse>("/api/ai/quiz", request, signal), signal);
 }
