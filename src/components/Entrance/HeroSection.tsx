@@ -60,7 +60,7 @@ export default function HeroSection() {
         </p>
 
         <Link
-          href="/bookshelf"
+          href="/library"
           className="mt-3 rounded-md border border-hl-gold bg-hl-purple-dark px-8 py-3 text-base font-medium tracking-wider text-hl-gold-glow transition-colors [animation:glow-pulse_3s_ease-in-out_infinite] hover:bg-hl-purple focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hl-gold-glow sm:text-lg"
         >
           Enter the Library

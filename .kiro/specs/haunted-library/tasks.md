@@ -72,13 +72,13 @@ Tasks are ordered so each stage produces a testable, runnable state. Complete an
 - [ ] Full-screen layout with `--hl-black` background.
 - [ ] Animated elements: at least two CSS-animated particles or candle-flame elements using `candle-flicker` and `fog-drift` keyframes.
 - [ ] Centered content: a gothic title "The Haunted Library", a subtitle, and a `GothicButton` labelled "Enter Library".
-- [ ] The button navigates to `/bookshelf` using `useRouter` from `next/navigation`.
+- [ ] The button navigates to `/library` using `useRouter` from `next/navigation`.
 - **Verify:** No TypeScript errors.
 
 ### Task 3.2 — Entrance page
 - [ ] Replace `src/app/page.tsx` with a Server Component that renders `<EntranceScene />`.
 - [ ] Update `layout.tsx` metadata: title `"The Haunted Library"`, description `"An AI-powered magical reading experience"`.
-- **Verify:** `next dev` — landing page displays with animations; "Enter Library" navigates to `/bookshelf`.
+- **Verify:** `next dev` — landing page displays with animations; "Enter Library" navigates to `/library`.
 
 ---
 
@@ -114,9 +114,9 @@ Tasks are ordered so each stage produces a testable, runnable state. Complete an
 - [ ] Shows empty-state illustration and upload prompt when no books exist.
 
 ### Task 4.5 — Bookshelf page
-- [ ] Create `src/app/bookshelf/page.tsx` as a Client Component.
+- [ ] Create `src/app/library/page.tsx` as a Client Component.
 - [ ] Renders a header with the library name, `UploadZone` in a collapsible section, and `BookshelfGrid`.
-- **Verify:** End-to-end: visit `/bookshelf`, upload a PDF, see it appear as a card, click Open (redirects to reader URL), return and delete the book.
+- **Verify:** End-to-end: visit `/library`, upload a PDF, see it appear as a card, click Open (redirects to reader URL), return and delete the book.
 
 ---
 

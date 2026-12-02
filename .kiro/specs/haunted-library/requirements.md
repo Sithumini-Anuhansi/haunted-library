@@ -8,7 +8,7 @@ Haunted Library is an AI-powered interactive digital library with a gothic magic
 
 - **Haunted_Library**: The web application described in this document.
 - **Landing_Page**: The page served at `/` that introduces the application.
-- **Bookshelf**: The page at `/bookshelf` where uploaded books are listed, searched, opened, and deleted.
+- **Bookshelf**: The page at `/library` where uploaded books are listed, searched, opened, and deleted.
 - **Reader**: The page at `/reader/[id]` that renders a book's pages.
 - **AI_Guardian**: The Reader panel where users ask questions about the book and receive AI answers.
 - **Whispering_Pages**: The Reader panel that provides text-to-speech narration of the current page.
@@ -30,7 +30,7 @@ Haunted Library is an AI-powered interactive digital library with a gothic magic
 1. WHEN a user visits `/`, THE Landing_Page SHALL display a full-screen view with a gothic library background.
 2. WHILE the Landing_Page is viewed on desktop, THE Landing_Page SHALL show animated elements (candles, floating particles, or book silhouettes).
 3. WHILE the Landing_Page is viewed on mobile, THE Landing_Page SHALL use a responsive layout with no horizontal overflow.
-4. WHEN the user clicks "Enter Library", THE Landing_Page SHALL navigate the user to `/bookshelf`.
+4. WHEN the user clicks "Enter Library", THE Landing_Page SHALL navigate the user to `/library`.
 5. THE Landing_Page SHALL implement its animations with CSS animations or keyframes and SHALL NOT require heavy third-party animation libraries.
 
 ### Requirement 2: Magical Bookshelf
@@ -39,7 +39,7 @@ Haunted Library is an AI-powered interactive digital library with a gothic magic
 
 #### Acceptance Criteria
 
-1. WHEN the user clicks the upload area or drops a PDF file on `/bookshelf`, THE Bookshelf SHALL accept the file and store it in IndexedDB.
+1. WHEN the user clicks the upload area or drops a PDF file on `/library`, THE Bookshelf SHALL accept the file and store it in IndexedDB.
 2. WHEN a PDF is stored, THE Bookshelf SHALL show the book as a card with its title (inferred from the filename if no metadata is available), a cover thumbnail (first page rendered by PDF.js), and an "Open" button.
 3. WHEN the user types at least one character in the search box, THE Bookshelf SHALL show only books whose titles contain the search string, ignoring case.
 4. WHEN the user clicks "Open" on a book card, THE Bookshelf SHALL navigate to `/reader/[id]`.

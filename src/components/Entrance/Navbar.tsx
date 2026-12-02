@@ -3,8 +3,8 @@ import Link from "next/link";
 
 const LINKS = [
   { href: "/", label: "Home" },
-  { href: "/bookshelf", label: "My Library" },
-  { href: "#about", label: "About" },
+  { href: "/library", label: "My Library" },
+  { href: "/#about", label: "About" },
 ];
 
 export default function Navbar() {
@@ -21,7 +21,7 @@ export default function Navbar() {
               alt=""
               fill
               sizes="40px"
-              className="origin-[50%_72%] scale-[2.4] object-cover object-[50%_72%]"
+              className="origin-[50%_100%] scale-[3] object-cover"
             />
           </span>
           <span className="hidden text-lg font-semibold tracking-wide text-hl-gold text-glow sm:inline">

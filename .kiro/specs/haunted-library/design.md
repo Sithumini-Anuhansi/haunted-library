@@ -22,7 +22,7 @@ app/
   layout.tsx           ← Root layout: fonts, global CSS, ThemeProvider
   page.tsx             ← Haunted Entrance (/)
   bookshelf/
-    page.tsx           ← Magical Bookshelf (/bookshelf)
+    page.tsx           ← Magical Bookshelf (/library)
   reader/
     [id]/
       page.tsx         ← Living Book + side panels (/reader/[id])
@@ -53,10 +53,10 @@ All pages under `bookshelf/` and `reader/` are **Client Components** (they use b
 | Component | Location | Renders in |
 |---|---|---|
 | `EntranceScene` | `components/Entrance/EntranceScene.tsx` | `/` |
-| `BookshelfGrid` | `components/Bookshelf/BookshelfGrid.tsx` | `/bookshelf` |
+| `BookshelfGrid` | `components/Bookshelf/BookshelfGrid.tsx` | `/library` |
 | `BookCard` | `components/Bookshelf/BookCard.tsx` | `BookshelfGrid` |
-| `UploadZone` | `components/Bookshelf/UploadZone.tsx` | `/bookshelf` |
-| `BookSearch` | `components/Bookshelf/BookSearch.tsx` | `/bookshelf` |
+| `UploadZone` | `components/Bookshelf/UploadZone.tsx` | `/library` |
+| `BookSearch` | `components/Bookshelf/BookSearch.tsx` | `/library` |
 | `PDFViewer` | `components/PDFReader/PDFViewer.tsx` | `/reader/[id]` |
 | `PageControls` | `components/PDFReader/PageControls.tsx` | `PDFViewer` |
 | `AIChatPanel` | `components/AIChat/AIChatPanel.tsx` | `/reader/[id]` |
