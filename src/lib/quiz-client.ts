@@ -1,5 +1,5 @@
 import type { PDFDocumentProxy } from "pdfjs-dist";
-import { AiError, generateQuizQuestions } from "@/lib/ai-client";
+import { generateQuizQuestions } from "@/lib/ai-client";
 import { MAX_QUESTIONS_PER_REQUEST, QUIZ_GROUP_CHARS, QUIZ_INPUT_CHARS } from "@/lib/ai-limits";
 import { getPageText } from "@/lib/pdf";
 import { hasReadableText } from "@/lib/speech";
@@ -93,14 +93,8 @@ export async function generateQuiz({ doc, settings, label, onProgress, signal }:
       input: inputs[i],
       avoid: collected.map((q) => q.prompt.slice(0, 400)).slice(-30),
     };
-    let reply;
-    try {
-      reply = await generateQuizQuestions(request, signal);
-    } catch (error) {
-      // An unreadable or empty reply is often a one-off from the model; ask once more.
-      if (!(error instanceof AiError) || error.code !== "bad_response") throw error;
-      reply = await generateQuizQuestions(request, signal);
-    }
+    // The server already retries with fallback models when a reply is unusable.
+    const reply = await generateQuizQuestions(request, signal);
     const known = new Set(collected.map((q) => normalize(q.prompt)));
     collected.push(...reply.questions.filter((q) => !known.has(normalize(q.prompt))));
     if (collected.length >= settings.count + 2) break;

@@ -1,9 +1,6 @@
-import {
-  MAX_SUMMARY_BODY_BYTES,
-  SUMMARY_REQUESTS_PER_MINUTE,
-} from "@/lib/ai-limits";
+import { MAX_SUMMARY_BODY_BYTES, SUMMARY_REQUESTS_PER_MINUTE } from "@/lib/ai-limits";
 import { handleAiRequest } from "@/lib/ai-route";
-import { AiServiceError, createChatCompletion } from "@/lib/ai-server";
+import { completeChat } from "@/lib/ai-server";
 import { buildSummaryMessages, finalizeSummary, summarizeSchema } from "@/lib/summarizer";
 
 export async function POST(request: Request) {
@@ -12,13 +9,11 @@ export async function POST(request: Request) {
     limitPerMinute: SUMMARY_REQUESTS_PER_MINUTE,
     maxBodyBytes: MAX_SUMMARY_BODY_BYTES,
     schema: summarizeSchema,
-    run: async (input) => {
-      const raw = await createChatCompletion(buildSummaryMessages(input), { json: false });
-      const reply = finalizeSummary(raw, input);
-      if (!reply) {
-        throw new AiServiceError(502, "bad_response", "The summary came back empty. Please try again.");
-      }
-      return reply;
-    },
+    run: (input) =>
+      completeChat(buildSummaryMessages(input), {
+        json: false,
+        parse: (raw) => finalizeSummary(raw, input),
+        unusableMessage: "The summary came back empty. Please try again.",
+      }),
   });
 }
